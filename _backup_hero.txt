@@ -1,0 +1,43 @@
+        <section class="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <div class="hero__badges">
+                        <span class="badge">Güvenilir Hizmet</span>
+                        <span class="badge">Aynı Gün Teslimat</span>
+                        <span class="badge">Şeffaf Fiyat</span>
+                    </div>
+                    <h1 class="hero__title">
+                        Evden Eve <span class="text-accent">Parça Taşımacılığı</span>
+                    </h1>
+                    <p class="hero__subtitle">
+                        İstanbul, Kocaeli ve Tekirdağ'da profesyonel ve güvenilir taşımacılık hizmeti
+                    </p>
+                    <p class="hero__description">
+                        15 yıllık deneyimimiz ile eşyalarınızı güvenle taşıyoruz. 
+                        Şeffaf fiyatlandırma, profesyonel ekip, aynı gün teslimat imkanı.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="calculator.html" class="btn btn--primary btn--large">
+                            Fiyat Hesapla
+                        </a>
+                        <a href="tel:+905000000000" class="btn btn--outline btn--large">
+                            Hemen Ara
+                        </a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat">
+                            <div class="stat__number">2000+</div>
+                            <div class="stat__label">Mutlu Müşteri</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__number">15dk</div>
+                            <div class="stat__label">Ortalama Yanıt</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__number">24/7</div>
+                            <div class="stat__label">Destek Hattı</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>

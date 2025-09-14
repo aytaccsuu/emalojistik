@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmetlerimiz - EMA Lojistik | Parça Taşımacılığı Hizmetleri</title>
+    <meta name="description" content="EMA Lojistik'in sunduğu profesyonel parça eşya taşıma, aynı gün teslimat ve paketleme hizmetleri. Güvenilir ve kaliteli hizmet.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <svg class="nav__logo" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#2c3e50"/>
+                    <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
+                    <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <a href="index.html" class="nav__title">EMA Lojistik</a>
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="services.html" class="nav__link nav__link--active">Hizmetler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="regions.html" class="nav__link">Bölgeler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="calculator.html" class="nav__link">Fiyat Hesapla</a>
+                </li>
+                <li class="nav__item">
+                    <a href="about.html" class="nav__link">Hakkımızda</a>
+                </li>
+                <li class="nav__item">
+                    <a href="contact.html" class="nav__link">İletişim</a>
+                </li>
+            </ul>
+            <div class="nav__buttons">
+                <a href="contact.html" class="btn btn--outline">Teklif Al</a>
+                <a href="https://wa.me/905543879019?text=Merhaba%2C%20hizmetleriniz%20hakkında%20bilgi%20almak%20istiyorum." class="btn btn--primary" target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Menüyü aç">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <h1 class="page-hero__title">Hizmetlerimiz</h1>
+                    <p class="page-hero__subtitle">Profesyonel parça taşımacılığı çözümleri</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div style="display:flex;align-items:center;gap:1.25rem;justify-content:center;margin:0 0 2rem 0">
+                    <img src="assets/van.svg" alt="Hizmet aracımız" width="120" height="60" style="filter:drop-shadow(0 6px 14px rgba(16,24,16,.12))"/>
+                    <img src="assets/icon-box.svg" alt="Kutu ikon" width="44" height="44"/>
+                    <img src="assets/icon-shield.svg" alt="Güven ikon" width="44" height="44"/>
+                    <img src="assets/icon-timer.svg" alt="Hız ikon" width="44" height="44"/>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-card__icon"><img src="assets/icon-box.svg" alt="Parça eşya" width="64" height="64"/></div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Parça Eşya Taşıma</h3>
+                            <p class="service-card__description">
+                                Tek parça mobilya, beyaz eşya ve kişisel eşyalarınızı güvenle taşıyoruz. 
+                                Profesyonel ekibimiz her türlü eşyanın özelliklerine uygun taşıma tekniklerini kullanır.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>Mobilya taşıma</li>
+                                <li>Beyaz eşya taşıma</li>
+                                <li>Elektronik eşya</li>
+                                <li>Kişisel eşyalar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <img src="assets/icon-timer.svg" alt="Aynı gün teslim" width="64" height="64"/>
+                        
+                        </div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Aynı Gün Teslimat</h3>
+                            <p class="service-card__description">
+                                <strong>2-6 saat içinde teslimat</strong> - Acil durumlarınız için özel ekibimizle aynı gün teslimat hizmeti. 
+                                İstanbul, Kocaeli ve Tekirdağ içi tüm ilçelerde 08:00-20:00 saatleri arası hizmet veriyoruz.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>2-6 saat içinde teslimat garantisi</li>
+                                <li>30 dk içinde hızlı fiyat teklifi</li>
+                                <li>Esnek alış-teslim saatleri</li>
+                                <li>WhatsApp üzerinden anlık takip</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/>
+                                <line x1="8" y1="1" x2="8" y2="4"/>
+                                <line x1="16" y1="1" x2="16" y2="4"/>
+                            </svg>
+                        </div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Kat & Asansör Hizmeti</h3>
+                            <p class="service-card__description">
+                                <strong>30. kata kadar taşıma</strong> - Yüksek katlardan güvenli alma ve teslim. 
+                                Asansörlü binalar için ₺56/kat, asansörsüz binalar için özel fiyatlandırma. Tüm eşyalar sigortalidir.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>30. kata kadar güvenli taşıma</li>
+                                <li>Asansör için ₺56/kat sabit fiyat</li>
+                                <li>Merdiven taşımacılığı mümkün</li>
+                                <li>Hasar sigortası dahil</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon"><img src="assets/icon-pack.svg" alt="Güvenli paketleme" width="64" height="64"/></div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Güvenli Paketleme</h3>
+                            <p class="service-card__description">
+                                <strong>Hasar riski %0</strong> - Beyaz eşya, elektronik ve kırılabilir eşyalar için özel paketleme. 
+                                Kalın battaniye, naylon stretch, köpük ve karton koruma ile ₺248 ek ücretle sunuyoruz.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>Kalın battaniye + naylon stretch</li>
+                                <li>Elektronik için köpük koruma</li>
+                                <li>Kırılabilir eşya için karton paket</li>
+                                <li>Hasar garantisi ile ₺248</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10,9 9,9 8,9"/>
+                            </svg>
+                        </div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Belgelendirme</h3>
+                            <p class="service-card__description">
+                                <strong>Yasal güvence</strong> - Tüm taşıma işlemleri için resmi belgeler düzenlenir. 
+                                Vergi idaresi onaylı fatura, irsaliye ve sigorta belgeleri ile tam güvence sağlanır.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>Vergi idaresi onaylı e-fatura</li>
+                                <li>Yasal irsaliye belgesi</li>
+                                <li>Sigorta poliçesi evrakları</li>
+                                <li>İmzalı teslim tutanağı</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="service-card__content">
+                            <h3 class="service-card__title">Acil Durumlar</h3>
+                            <p class="service-card__description">
+                                <strong>24/7 acil müdahale</strong> - Ani tahliye, hastane nakli, acil taşıma için özel ekip. 
+                                1 saat içinde yerindeyiz, ₺330 express ücreti ile öncelikli hizmet alın.
+                            </p>
+                            <ul class="service-card__features">
+                                <li>1 saat içinde müdahale</li>
+                                <li>Gece-gündüz hizmet</li>
+                                <li>Express öncelik +₺330</li>
+                                <li>Acil durum koordinatörü</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-transparency-section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Şeffaf Fiyatlandırma</h2>
+                    <p class="section__subtitle">Türkiye ekonomik koşullarına göre güncel fiyatlarımız</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 class="pricing-card__title">Taban Fiyatlar</h3>
+                        <div class="pricing-items">
+                            <div class="pricing-item">
+                                <span>Temel Hizmet Ücreti:</span>
+                                <strong>₺660 (Enflasyon dahil)</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>Mesafe Ücreti:</span>
+                                <strong>₺20/km (Yakıt dahil)</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>Kat Hizmeti:</span>
+                                <strong>₺56/kat (İşçilik dahil)</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 class="pricing-card__title">Ek Hizmetler</h3>
+                        <div class="pricing-items">
+                            <div class="pricing-item">
+                                <span>Paketleme Hizmeti:</span>
+                                <strong>₺248 (Enflasyon dahil)</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>Ek Sigorta:</span>
+                                <strong>₺132 (Güncel prim)</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>Express Teslimat:</span>
+                                <strong>₺330 (24/7 hizmet)</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <h3 class="pricing-card__title">Yasal Yükümlülükler</h3>
+                        <div class="pricing-items">
+                            <div class="pricing-item">
+                                <span>KDV (%20):</span>
+                                <strong>Tüm hizmetlere dahil</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>Yakıt Maliyeti:</span>
+                                <strong>₺32.50/L (Güncel mazot)</strong>
+                            </div>
+                            <div class="pricing-item">
+                                <span>İşçilik Ücreti:</span>
+                                <strong>₺75/saat (Piyasa uygun)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pricing-note">
+                    <p><strong>Not:</strong> Fiyatlarımız 2024 enflasyon oranları (%65) ve güncel ekonomik koşullar dikkate alınarak belirlenmiştir. 
+                    Tüm fiyatlarda KDV, yakıt maliyeti ve işçilik giderleri dahildir. Kesin fiyat için hesaplayıcımızı kullanın.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Çalışma Sürecimiz</h2>
+                    <p class="section__subtitle">Profesyonel hizmet adımlarımız</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="process-step__number">01</div>
+                        <div class="process-step__content">
+                            <h3 class="process-step__title">İletişim & Teklif</h3>
+                            <p class="process-step__description">Sizi arayarak detayları konuşuyor, net fiyat teklifi veriyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__number">02</div>
+                        <div class="process-step__content">
+                            <h3 class="process-step__title">Randevu & Planlama</h3>
+                            <p class="process-step__description">Size uygun tarih ve saatte randevu alıyor, ekip görevlendiriyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__number">03</div>
+                        <div class="process-step__content">
+                            <h3 class="process-step__title">Paketleme & Yükleme</h3>
+                            <p class="process-step__description">Eşyalarınızı özenle paketleyip güvenli şekilde yüklüyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-step__number">04</div>
+                        <div class="process-step__content">
+                            <h3 class="process-step__title">Taşıma & Teslimat</h3>
+                            <p class="process-step__description">Eşyalarınızı güvenle taşıyıp belirtilen adrese eksiksiz teslim ediyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta">
+                    <h2 class="cta__title">Hizmet Almaya Hazır mısınız?</h2>
+                    <p class="cta__description">
+                        Profesyonel ekibimiz size en iyi hizmeti sunmaya hazır. 
+                        Hemen iletişime geçin ve hizmetlerimizden faydalanın.
+                    </p>
+                    <div class="cta__buttons">
+                        <a href="calculator.html" class="btn btn--primary btn--large">
+                            Fiyat Hesapla
+                        </a>
+                        <a href="contact.html" class="btn btn--outline btn--large">
+                            Teklif Al
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__info">
+                    <div class="footer__brand">
+                        <svg class="footer__logo" width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#2c3e50"/>
+                            <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
+                            <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="footer__title">EMA Lojistik</span>
+                    </div>
+                    <p class="footer__description">
+                        Güvenilir evden eve parça taşımacılığı hizmeti
+                    </p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Hizmetler</h4>
+                        <ul class="footer__list">
+                            <li><a href="services.html" class="footer__link">Parça Eşya Taşıma</a></li>
+                            <li><a href="services.html" class="footer__link">Aynı Gün Teslimat</a></li>
+                            <li><a href="services.html" class="footer__link">Paketleme Hizmeti</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Bölgeler</h4>
+                        <ul class="footer__list">
+                            <li><a href="regions.html" class="footer__link">İstanbul</a></li>
+                            <li><a href="regions.html" class="footer__link">Kocaeli</a></li>
+                            <li><a href="regions.html" class="footer__link">Tekirdağ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Şirket</h4>
+                        <ul class="footer__list">
+                            <li><a href="about.html" class="footer__link">Hakkımızda</a></li>
+                            <li><a href="contact.html" class="footer__link">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__contact">
+                    <div class="footer__item">
+                        <strong>Telefon:</strong>
+                        <a href="tel:+905543879019">+90 554 387 90 19</a>
+                    </div>
+                    <div class="footer__item">
+                        <strong>Çalışma Saatleri:</strong>
+                        <span>08:00 - 22:00 (7 gün)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="current-year">2024</span> EMA Lojistik. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+

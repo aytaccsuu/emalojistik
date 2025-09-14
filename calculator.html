@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiyat Hesaplayıcı - EMA Lojistik | Taşımacılık Fiyat Hesaplama</title>
+    <meta name="description" content="EMA Lojistik fiyat hesaplayıcı ile taşımacılık ücretinizi anında hesaplayın. Mesafe, kat sayısı ve hacim bazlı şeffaf fiyatlandırma.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <svg class="nav__logo" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#2c3e50"/>
+                    <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
+                    <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <a href="index.html" class="nav__title">EMA Lojistik</a>
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="services.html" class="nav__link">Hizmetler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="regions.html" class="nav__link">Bölgeler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="calculator.html" class="nav__link nav__link--active">Fiyat Hesapla</a>
+                </li>
+                <li class="nav__item">
+                    <a href="about.html" class="nav__link">Hakkımızda</a>
+                </li>
+                <li class="nav__item">
+                    <a href="contact.html" class="nav__link">İletişim</a>
+                </li>
+            </ul>
+            <div class="nav__buttons">
+                <a href="contact.html" class="btn btn--outline">Teklif Al</a>
+                <a href="https://wa.me/905543879019?text=Merhaba%2C%20fiyat%20hesaplama%20konusunda%20yardım%20istiyorum." class="btn btn--primary" target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Menüyü aç">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <h1 class="page-hero__title">Fiyat Hesaplayıcı</h1>
+                    <p class="page-hero__subtitle">Taşımacılık ücretinizi anında hesaplayın</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="calculator-wrapper">
+                    <div class="calculator-intro">
+                        <h2 class="calculator-intro__title">Nasıl Çalışır?</h2>
+                        <p class="calculator-intro__description">
+                            Fiyat hesaplamamız mesafe, kat sayısı ve eşya hacmine göre yapılır. 
+                            Aşağıdaki bilgileri girerek tahmini taşımacılık ücretinizi öğrenebilirsiniz.
+                        </p>
+                        <div class="pricing-info">
+                            <div class="pricing-item">
+                                <strong>Taban Fiyat:</strong> ₺500
+                            </div>
+                            <div class="pricing-item">
+                                <strong>Kilometre Başı:</strong> ₺12
+                            </div>
+                            <div class="pricing-item">
+                                <strong>Kat Başı:</strong> ₺50
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator">
+                        <div class="calculator__form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="distance" class="form-label">Mesafe (km)</label>
+                                    <input type="number" id="distance" min="1" max="200" value="10" class="form-input">
+                                    <small class="form-hint">Başlangıç ve varış noktası arası mesafe</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="volume" class="form-label">Eşya Hacmi</label>
+                                    <select id="volume" class="form-select">
+                                        <option value="1">Küçük (1-2 parça)</option>
+                                        <option value="1.25">Orta (3-5 parça)</option>
+                                        <option value="1.5">Büyük (6+ parça)</option>
+                                    </select>
+                                    <small class="form-hint">Taşınacak eşya miktarı</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="floor-pickup" class="form-label">Alış Katı</label>
+                                    <input type="number" id="floor-pickup" min="0" max="30" value="0" class="form-input">
+                                    <small class="form-hint">Eşyanın alınacağı kat (0: zemin kat)</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="floor-delivery" class="form-label">Teslim Katı</label>
+                                    <input type="number" id="floor-delivery" min="0" max="30" value="0" class="form-input">
+                                    <small class="form-hint">Eşyanın teslim edilceği kat</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group form-group--full">
+                                    <label class="form-label">Ek Hizmetler</label>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="packing">
+                                            <span class="checkbox__mark"></span>
+                                            <span class="checkbox__text">Paketleme Hizmeti (+₺248)</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="insurance">
+                                            <span class="checkbox__mark"></span>
+                                            <span class="checkbox__text">Ek Sigorta (+₺132)</span>
+                                        </label>
+                                        <label class="checkbox">
+                                            <input type="checkbox" id="express">
+                                            <span class="checkbox__mark"></span>
+                                            <span class="checkbox__text">Hızlı Teslimat (+₺330)</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calculator__result">
+                            <div class="result-card">
+                                <div class="result-card__header">
+                                    <h3 class="result-card__title">Detaylı Fiyat Hesaplama</h3>
+                                    <div class="fuel-status" id="fuel-status">Yakıt fiyatları güncelleniyor...</div>
+                                </div>
+                                <div class="result-card__content">
+                                    <div class="price-breakdown">
+                                        <div class="price-item">
+                                            <span>Taban Fiyat (Enflasyon Dahil):</span>
+                                            <span id="base-price">₺660</span>
+                                        </div>
+                                        <div class="price-item">
+                                            <span>Mesafe Ücreti (Yakıt+Aşınma):</span>
+                                            <span id="distance-price">₺120</span>
+                                        </div>
+                                        <div class="price-item">
+                                            <span>Yakıt Maliyeti:</span>
+                                            <span id="fuel-price">₺0</span>
+                                        </div>
+                                        <div class="price-item">
+                                            <span>Kat Ücreti (İşçilik):</span>
+                                            <span id="floor-price">₺0</span>
+                                        </div>
+                                        <div class="price-item">
+                                            <span>Hacim Çarpanı:</span>
+                                            <span id="volume-multiplier">x1.0</span>
+                                        </div>
+                                        <div class="price-item">
+                                            <span>Ek Hizmetler:</span>
+                                            <span id="extras-price">₺0</span>
+                                        </div>
+                                        <div class="price-item price-item--vat">
+                                            <span>KDV (%20):</span>
+                                            <span id="vat-price">₺156</span>
+                                        </div>
+                                    </div>
+                                    <div class="price-total">
+                                        <span class="price-total__label">Toplam Tutar:</span>
+                                        <span class="price-total__amount" id="total-price">₺620</span>
+                                    </div>
+                                </div>
+                                <div class="result-card__footer">
+                                    <p class="result-disclaimer">
+                                        * Bu tahmini bir fiyattır. Kesin fiyat için teklif talep edin.
+                                    </p>
+                                    <div class="result-actions">
+                                        <a href="contact.html" class="btn btn--primary">
+                                            Teklif Al
+                                        </a>
+                                        <a href="https://wa.me/905543879019?text=Merhaba%2C%20hesaplad%C4%B1%C4%9F%C4%B1m%20fiyat%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." class="btn btn--outline" target="_blank">
+                                            WhatsApp'ta Paylaş
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Fiyatlandırma Hakkında</h2>
+                    <p class="section__subtitle">Sıkça sorulan sorular</p>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <h3 class="faq-card__title">Fiyat nasıl hesaplanır?</h3>
+                        <p class="faq-card__content">
+                            Fiyatlandırmamız taban fiyat (₺500) + mesafe ücreti (km başı ₺12) + 
+                            kat ücreti (kat başı ₺50) + hacim çarpanı + ek hizmetler şeklinde hesaplanır.
+                        </p>
+                    </div>
+                    <div class="faq-card">
+                        <h3 class="faq-card__title">Gizli ücret var mı?</h3>
+                        <p class="faq-card__content">
+                            Hayır, hiçbir gizli ücret yoktur. Tüm ücretler şeffaf bir şekilde 
+                            hesaplanır ve önceden bildirilir.
+                        </p>
+                    </div>
+                    <div class="faq-card">
+                        <h3 class="faq-card__title">Ödeme nasıl yapılır?</h3>
+                        <p class="faq-card__content">
+                            Nakit, kredi kartı veya banka havalesi ile ödeme yapabilirsiniz. 
+                            Tüm ödemeler için fatura düzenlenir.
+                        </p>
+                    </div>
+                    <div class="faq-card">
+                        <h3 class="faq-card__title">İndirim var mı?</h3>
+                        <p class="faq-card__content">
+                            Düzenli müşterilerimiz için özel fiyatlar ve kampanya dönemlerinde 
+                            indirimler uyguluyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta">
+                    <h2 class="cta__title">Kesin Fiyat İçin Teklif Alın</h2>
+                    <p class="cta__description">
+                        Hesapladığınız fiyat tahminidir. Kesin fiyat ve detaylı bilgi için 
+                        bizimle iletişime geçin.
+                    </p>
+                    <div class="cta__buttons">
+                        <a href="contact.html" class="btn btn--primary btn--large">
+                            Teklif Formu Doldur
+                        </a>
+                        <a href="tel:+905543879019" class="btn btn--outline btn--large">
+                            Hemen Ara
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__info">
+                    <div class="footer__brand">
+                        <svg class="footer__logo" width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="#2c3e50"/>
+                            <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
+                            <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="footer__title">EMA Lojistik</span>
+                    </div>
+                    <p class="footer__description">
+                        Güvenilir evden eve parça taşımacılığı hizmeti
+                    </p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Hizmetler</h4>
+                        <ul class="footer__list">
+                            <li><a href="services.html" class="footer__link">Parça Eşya Taşıma</a></li>
+                            <li><a href="services.html" class="footer__link">Aynı Gün Teslimat</a></li>
+                            <li><a href="services.html" class="footer__link">Paketleme Hizmeti</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Bölgeler</h4>
+                        <ul class="footer__list">
+                            <li><a href="regions.html" class="footer__link">İstanbul</a></li>
+                            <li><a href="regions.html" class="footer__link">Kocaeli</a></li>
+                            <li><a href="regions.html" class="footer__link">Tekirdağ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Şirket</h4>
+                        <ul class="footer__list">
+                            <li><a href="about.html" class="footer__link">Hakkımızda</a></li>
+                            <li><a href="contact.html" class="footer__link">İletişim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__contact">
+                    <div class="footer__item">
+                        <strong>Telefon:</strong>
+                        <a href="tel:+905543879019">+90 554 387 90 19</a>
+                    </div>
+                    <div class="footer__item">
+                        <strong>Çalışma Saatleri:</strong>
+                        <span>08:00 - 22:00 (7 gün)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="current-year">2024</span> EMA Lojistik. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
