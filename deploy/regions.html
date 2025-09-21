@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hizmet Bölgelerimiz - EMA Lojistik | İstanbul, Kocaeli, Tekirdağ</title>
+    <meta name="description" content="EMA Lojistik hizmet alanları: İstanbul, Kocaeli ve Tekirdağ'da güvenilir parça taşımacılığı hizmeti.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modal-styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <a href="index.html">
+                    <img src="assets/Logo.png" alt="EMA Lojistik Logo" class="nav__logo" width="500" height="170" style="object-fit: contain;">
+                </a>
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="services.html" class="nav__link">Hizmetler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="regions.html" class="nav__link nav__link--active">Bölgeler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="calculator.html" class="nav__link">Fiyat Hesapla</a>
+                </li>
+                <li class="nav__item">
+                    <a href="about.html" class="nav__link">Hakkımızda</a>
+                </li>
+                <li class="nav__item">
+                    <a href="contact.html" class="nav__link">İletişim</a>
+                </li>
+            </ul>
+            <div class="nav__buttons">
+                <a href="contact.html" class="btn btn--outline">Teklif Al</a>
+                <a href="https://wa.me/905543879019?text=Merhaba%2C%20hizmet%20b%C3%B6lgeleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." class="btn btn--primary" target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Menüyü aç">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Hizmet Bölgelerimiz</h2>
+                </div>
+
+                <div class="regions-grid">
+                    <div class="region-card" data-region="istanbul">
+                        <div class="region-card__background"></div>
+                        <div class="region-card__content">
+                            <div class="region-card__header">
+                                <h3 class="region-card__title">İstanbul</h3>
+                                <p class="region-card__subtitle">Avrupa & Anadolu Yakası</p>
+                                <div class="region-card__stats">
+                                    <span class="stat">24 İlçe</span>
+                                    <span class="stat">150+ Mahalle</span>
+                                </div>
+                            </div>
+                            <div class="region-card__footer">
+                                <button class="region-card__toggle">İlçeleri Gör</button>
+                            </div>
+                        </div>
+                        <div class="region-card__districts">
+                            <div class="district-columns">
+                                <div class="district-column">
+                                    <h4>Avrupa Yakası</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag">Beylikdüzü</span>
+                                        <span class="district-tag">Esenyurt</span>
+                                        <span class="district-tag">Başakşehir</span>
+                                        <span class="district-tag">Bahçelievler</span>
+                                        <span class="district-tag">Bakırköy</span>
+                                        <span class="district-tag">Zeytinburnu</span>
+                                        <span class="district-tag">Fatih</span>
+                                        <span class="district-tag">Beyoğlu</span>
+                                        <span class="district-tag">Şişli</span>
+                                        <span class="district-tag">Beşiktaş</span>
+                                        <span class="district-tag">Sarıyer</span>
+                                        <span class="district-tag">Eyüp</span>
+                                    </div>
+                                </div>
+                                <div class="district-column">
+                                    <h4>Anadolu Yakası</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag">Kadıköy</span>
+                                        <span class="district-tag">Maltepe</span>
+                                        <span class="district-tag">Kartal</span>
+                                        <span class="district-tag">Pendik</span>
+                                        <span class="district-tag">Tuzla</span>
+                                        <span class="district-tag">Ümraniye</span>
+                                        <span class="district-tag">Üsküdar</span>
+                                        <span class="district-tag">Ataşehir</span>
+                                        <span class="district-tag">Çekmeköy</span>
+                                        <span class="district-tag">Sancaktepe</span>
+                                        <span class="district-tag">Sultanbeyli</span>
+                                        <span class="district-tag">Beykoz</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card" data-region="kocaeli">
+                        <div class="region-card__background"></div>
+                        <div class="region-card__content">
+                            <div class="region-card__header">
+                                <h3 class="region-card__title">Kocaeli</h3>
+                                <p class="region-card__subtitle">Endüstriyel Bölge</p>
+                                <div class="region-card__stats">
+                                    <span class="stat">12 İlçe</span>
+                                    <span class="stat">OSB Hizmet</span>
+                                </div>
+                            </div>
+                            <div class="region-card__footer">
+                                <button class="region-card__toggle">İlçeleri Gör</button>
+                            </div>
+                        </div>
+                        <div class="region-card__districts">
+                            <div class="district-columns">
+                                <div class="district-column">
+                                    <h4>Ana İlçeler</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag">İzmit (Merkez)</span>
+                                        <span class="district-tag">Gebze</span>
+                                        <span class="district-tag">Darıca</span>
+                                        <span class="district-tag">Çayırova</span>
+                                        <span class="district-tag">Dilovası</span>
+                                        <span class="district-tag">Körfez</span>
+                                        <span class="district-tag">Derince</span>
+                                        <span class="district-tag">Kandıra</span>
+                                        <span class="district-tag">Başiskele</span>
+                                        <span class="district-tag">Kartepe</span>
+                                        <span class="district-tag">Karamürsel</span>
+                                        <span class="district-tag">Gölcük</span>
+                                    </div>
+                                </div>
+                                <div class="district-column">
+                                    <h4>Özel Hizmetler</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag special">Endüstri Bölgeleri</span>
+                                        <span class="district-tag special">OSB Taşımacılığı</span>
+                                        <span class="district-tag special">Fabrika İçi Nakliye</span>
+                                        <span class="district-tag special">Ağır Yük Taşıma</span>
+                                        <span class="district-tag special">Özel Ekipman</span>
+                                        <span class="district-tag special">Teknik Destek</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card" data-region="tekirdag">
+                        <div class="region-card__background"></div>
+                        <div class="region-card__content">
+                            <div class="region-card__header">
+                                <h3 class="region-card__title">Tekirdağ</h3>
+                                <p class="region-card__subtitle">Trakya Bölgesi</p>
+                                <div class="region-card__stats">
+                                    <span class="stat">11 İlçe</span>
+                                    <span class="stat">Kırsal Hizmet</span>
+                                </div>
+                            </div>
+                            <div class="region-card__footer">
+                                <button class="region-card__toggle">İlçeleri Gör</button>
+                            </div>
+                        </div>
+                        <div class="region-card__districts">
+                            <div class="district-columns">
+                                <div class="district-column">
+                                    <h4>İlçeler</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag">Süleymanpaşa (Merkez)</span>
+                                        <span class="district-tag">Çorlu</span>
+                                        <span class="district-tag">Çerkezköy</span>
+                                        <span class="district-tag">Hayrabolu</span>
+                                        <span class="district-tag">Malkara</span>
+                                        <span class="district-tag">Muratlı</span>
+                                        <span class="district-tag">Saray</span>
+                                        <span class="district-tag">Şarköy</span>
+                                        <span class="district-tag">Marmaraereğlisi</span>
+                                        <span class="district-tag">Ergene</span>
+                                        <span class="district-tag">Kapakli</span>
+                                    </div>
+                                </div>
+                                <div class="district-column">
+                                    <h4>Özel Durumlar</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag special">Kırsal Alan Taşıma</span>
+                                        <span class="district-tag special">Uzun Mesafe</span>
+                                        <span class="district-tag special">Zorlu Coğrafya</span>
+                                        <span class="district-tag special">Köy Hizmetleri</span>
+                                        <span class="district-tag special">Tarımsal Taşıma</span>
+                                        <span class="district-tag special">Sezonluk Hizmet</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="region-card special-card" data-region="turkiye">
+                        <div class="region-card__background"></div>
+                        <div class="region-card__content">
+                            <div class="region-card__header">
+                                <h3 class="region-card__title">Türkiye Geneli</h3>
+                                <p class="region-card__subtitle">81 İl Özel Hizmet</p>
+                                <div class="region-card__stats">
+                                    <span class="stat">81 İl</span>
+                                    <span class="stat">Özel Talep</span>
+                                </div>
+                            </div>
+                            <div class="region-card__footer">
+                                <button class="region-card__toggle">Detayları Gör</button>
+                            </div>
+                        </div>
+                        <div class="region-card__districts">
+                            <div class="district-columns">
+                                <div class="district-column">
+                                    <h4>Özel Hizmet</h4>
+                                    <div class="district-tags">
+                                        <span class="district-tag special">Ana bölgelerimiz dışında</span>
+                                        <span class="district-tag special">Türkiye'nin her yerine</span>
+                                        <span class="district-tag special">Özel talep üzerine</span>
+                                        <span class="district-tag special">Profesyonel hizmet</span>
+                                        <span class="district-tag special">Güvenli taşıma</span>
+                                        <span class="district-tag special">İletişime geçin</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- District Modal -->
+    <div class="district-modal" id="district-modal">
+        <div class="district-modal__backdrop"></div>
+        <div class="district-modal__content">
+            <div class="district-modal__header">
+                <h3 class="district-modal__title" id="modal-title">İstanbul İlçeleri</h3>
+                <button class="district-modal__close" id="modal-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="district-modal__body" id="modal-body">
+                <!-- Districts will be dynamically inserted here -->
+            </div>
+            <div class="district-modal__footer">
+                <a href="contact.html" class="modal-cta">
+                    Teklif Al
+                </a>
+                <div class="modal-info-text">
+                    Ortalama teslimat süresi: 2-4 saat
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

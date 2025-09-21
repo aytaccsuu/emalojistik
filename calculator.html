@@ -9,19 +9,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calculator-clean.css">
+    <script defer src="locations-api.js"></script>
     <script defer src="script.js"></script>
 </head>
 <body>
     <header class="header" id="header">
         <nav class="nav container">
             <div class="nav__brand">
-                <svg class="nav__logo" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="40" height="40" rx="8" fill="#2c3e50"/>
-                    <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
-                    <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                <a href="index.html" class="nav__title">EMA Lojistik</a>
+                <a href="index.html">
+                    <img src="assets/Logo.png" alt="EMA Lojistik Logo" class="nav__logo" width="500" height="170" style="object-fit: contain;">
+                </a>
             </div>
             <ul class="nav__menu" id="nav-menu">
                 <li class="nav__item">
@@ -54,272 +52,362 @@
         </nav>
     </header>
 
-    <main>
-        <section class="page-hero">
-            <div class="container">
-                <div class="page-hero__content">
-                    <h1 class="page-hero__title">Fiyat Hesaplayıcı</h1>
-                    <p class="page-hero__subtitle">Taşımacılık ücretinizi anında hesaplayın</p>
+    <main class="calculator-main">
+        <div class="calculator-container">
+            <div class="price-calculator">
+                <div class="calculator-header">
+                    <div class="header-content">
+                        <h1 class="calculator-title">Fiyat Hesaplama</h1>
+                        <p class="calculator-subtitle">Hızlı ve kolay fiyat teklifi alın</p>
+                    </div>
+                    <div class="step-indicator">
+                        <div class="step-item">
+                            <div class="step-dot active" data-step="1">1</div>
+                            <span class="step-label">Hizmet</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item">
+                            <div class="step-dot" data-step="2">2</div>
+                            <span class="step-label">Konum</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item">
+                            <div class="step-dot" data-step="3">3</div>
+                            <span class="step-label">Detay</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item">
+                            <div class="step-dot" data-step="4">4</div>
+                            <span class="step-label">Ekstra</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-item">
+                            <div class="step-dot" data-step="5">5</div>
+                            <span class="step-label">Fiyat</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <section class="section">
-            <div class="container">
-                <div class="calculator-wrapper">
-                    <div class="calculator-intro">
-                        <h2 class="calculator-intro__title">Nasıl Çalışır?</h2>
-                        <p class="calculator-intro__description">
-                            Fiyat hesaplamamız mesafe, kat sayısı ve eşya hacmine göre yapılır. 
-                            Aşağıdaki bilgileri girerek tahmini taşımacılık ücretinizi öğrenebilirsiniz.
-                        </p>
-                        <div class="pricing-info">
-                            <div class="pricing-item">
-                                <strong>Taban Fiyat:</strong> ₺500
+                    <!-- Adım 1: Taşıma Türü -->
+                    <div class="step-content active" id="step-1">
+                        <div class="step-header">
+                            <h2 class="step-title">Ne taşıyorsunuz?</h2>
+                            <p class="step-description">Taşımak istediğiniz eşya türünü seçin</p>
+                        </div>
+                        <div class="selection-grid">
+                            <div class="selection-card" data-value="1" data-type="parca" onclick="selectServiceType(this)">
+                                <div class="card-header">
+                                    <div class="card-icon">📄</div>
+                                    <div class="card-badge">En Ekonomik</div>
+                                </div>
+                                <h3>Parça Eşya</h3>
+                                <p>Birkaç kutu, küçük eşyalar, paket</p>
+                                <div class="card-features">
+                                    <span class="feature">• Hızlı teslimat</span>
+                                    <span class="feature">• Uygun fiyat</span>
+                                </div>
                             </div>
-                            <div class="pricing-item">
-                                <strong>Kilometre Başı:</strong> ₺12
+                            <div class="selection-card" data-value="1.25" data-type="ofis" onclick="selectServiceType(this)">
+                                <div class="card-header">
+                                    <div class="card-icon">🏢</div>
+                                    <div class="card-badge">Profesyonel</div>
+                                </div>
+                                <h3>Ofis Taşıma</h3>
+                                <p>Masa, sandalye, arşiv, ekipman</p>
+                                <div class="card-features">
+                                    <span class="feature">• Özel paketleme</span>
+                                    <span class="feature">• Güvenli taşıma</span>
+                                </div>
                             </div>
-                            <div class="pricing-item">
-                                <strong>Kat Başı:</strong> ₺50
+                            <div class="selection-card" data-value="1.5" data-type="ev" onclick="selectServiceType(this)">
+                                <div class="card-header">
+                                    <div class="card-icon">🏠</div>
+                                    <div class="card-badge">Komple Çözüm</div>
+                                </div>
+                                <h3>Ev Taşıma</h3>
+                                <p>Tüm ev eşyası ve mobilya</p>
+                                <div class="card-features">
+                                    <span class="feature">• Söküm/kurulum</span>
+                                    <span class="feature">• Sigortalı taşıma</span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="calculator">
-                        <div class="calculator__form">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="distance" class="form-label">Mesafe (km)</label>
-                                    <input type="number" id="distance" min="1" max="200" value="10" class="form-input">
-                                    <small class="form-hint">Başlangıç ve varış noktası arası mesafe</small>
+                    <!-- Adım 2: Konum -->
+                    <div class="step-content" id="step-2">
+                        <div class="step-header">
+                            <h2 class="step-title">Nereden nereye?</h2>
+                            <p class="step-description">Eşyanızın alınacağı ve teslim edileceği şehirleri seçin</p>
+                        </div>
+                        <div class="location-selection">
+                            <div class="location-group">
+                                <div class="location-header">
+                                    <div class="location-icon">📍</div>
+                                    <label>Alınacak Şehir</label>
                                 </div>
-                                <div class="form-group">
-                                    <label for="volume" class="form-label">Eşya Hacmi</label>
-                                    <select id="volume" class="form-select">
-                                        <option value="1">Küçük (1-2 parça)</option>
-                                        <option value="1.25">Orta (3-5 parça)</option>
-                                        <option value="1.5">Büyük (6+ parça)</option>
-                                    </select>
-                                    <small class="form-hint">Taşınacak eşya miktarı</small>
+                                <div class="location-selectors">
+                                    <div class="selector-group">
+                                        <label>İl Seçin:</label>
+                                        <select id="pickup-province" class="location-select">
+                                            <option value="">İl seçiniz...</option>
+                                        </select>
+                                    </div>
+                                    <div class="selector-group">
+                                        <label>İlçe Seçin:</label>
+                                        <select id="pickup-district" class="location-select" disabled>
+                                            <option value="">Önce il seçiniz...</option>
+                                        </select>
+                                    </div>
+                                    <div class="selector-group">
+                                        <label>Mahalle Seçin:</label>
+                                        <select id="pickup-neighborhood" class="location-select" disabled>
+                                            <option value="">Önce ilçe seçiniz...</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="floor-pickup" class="form-label">Alış Katı</label>
-                                    <input type="number" id="floor-pickup" min="0" max="30" value="0" class="form-input">
-                                    <small class="form-hint">Eşyanın alınacağı kat (0: zemin kat)</small>
-                                </div>
-                                <div class="form-group">
-                                    <label for="floor-delivery" class="form-label">Teslim Katı</label>
-                                    <input type="number" id="floor-delivery" min="0" max="30" value="0" class="form-input">
-                                    <small class="form-hint">Eşyanın teslim edilceği kat</small>
-                                </div>
+                            <div class="location-arrow">
+                                <div class="arrow-icon">➤</div>
                             </div>
-
-                            <div class="form-row">
-                                <div class="form-group form-group--full">
-                                    <label class="form-label">Ek Hizmetler</label>
-                                    <div class="checkbox-group">
-                                        <label class="checkbox">
-                                            <input type="checkbox" id="packing">
-                                            <span class="checkbox__mark"></span>
-                                            <span class="checkbox__text">Paketleme Hizmeti (+₺248)</span>
-                                        </label>
-                                        <label class="checkbox">
-                                            <input type="checkbox" id="insurance">
-                                            <span class="checkbox__mark"></span>
-                                            <span class="checkbox__text">Ek Sigorta (+₺132)</span>
-                                        </label>
-                                        <label class="checkbox">
-                                            <input type="checkbox" id="express">
-                                            <span class="checkbox__mark"></span>
-                                            <span class="checkbox__text">Hızlı Teslimat (+₺330)</span>
-                                        </label>
+                            <div class="location-group">
+                                <div class="location-header">
+                                    <div class="location-icon">🎯</div>
+                                    <label>Teslim Şehri</label>
+                                </div>
+                                <div class="location-selectors">
+                                    <div class="selector-group">
+                                        <label>İl Seçin:</label>
+                                        <select id="delivery-province" class="location-select">
+                                            <option value="">İl seçiniz...</option>
+                                        </select>
+                                    </div>
+                                    <div class="selector-group">
+                                        <label>İlçe Seçin:</label>
+                                        <select id="delivery-district" class="location-select" disabled>
+                                            <option value="">Önce il seçiniz...</option>
+                                        </select>
+                                    </div>
+                                    <div class="selector-group">
+                                        <label>Mahalle Seçin:</label>
+                                        <select id="delivery-neighborhood" class="location-select" disabled>
+                                            <option value="">Önce ilçe seçiniz...</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        <div class="route-info" id="route-info" style="display: none;">
+                            <div class="route-display">
+                                <span class="route-from" id="route-from"></span>
+                                <span class="route-separator">→</span>
+                                <span class="route-to" id="route-to"></span>
+                                <div class="route-distance" id="route-distance"></div>
+                            </div>
+                        </div>
+                    </div>
 
-                        <div class="calculator__result">
-                            <div class="result-card">
-                                <div class="result-card__header">
-                                    <h3 class="result-card__title">Detaylı Fiyat Hesaplama</h3>
-                                    <div class="fuel-status" id="fuel-status">Yakıt fiyatları güncelleniyor...</div>
+                    <!-- Adım 3: Kat Bilgisi -->
+                    <div class="step-content" id="step-3">
+                        <div class="step-header">
+                            <h2 class="step-title">Kat bilgileri</h2>
+                            <p class="step-description">Eşyanızın alınacağı ve teslim edileceği katları seçin</p>
+                        </div>
+                        <div class="floor-selection">
+                            <div class="floor-group">
+                                <div class="floor-header">
+                                    <div class="floor-icon">📤</div>
+                                    <label>Alış Katı</label>
                                 </div>
-                                <div class="result-card__content">
-                                    <div class="price-breakdown">
-                                        <div class="price-item">
-                                            <span>Taban Fiyat (Enflasyon Dahil):</span>
-                                            <span id="base-price">₺660</span>
-                                        </div>
-                                        <div class="price-item">
-                                            <span>Mesafe Ücreti (Yakıt+Aşınma):</span>
-                                            <span id="distance-price">₺120</span>
-                                        </div>
-                                        <div class="price-item">
-                                            <span>Yakıt Maliyeti:</span>
-                                            <span id="fuel-price">₺0</span>
-                                        </div>
-                                        <div class="price-item">
-                                            <span>Kat Ücreti (İşçilik):</span>
-                                            <span id="floor-price">₺0</span>
-                                        </div>
-                                        <div class="price-item">
-                                            <span>Hacim Çarpanı:</span>
-                                            <span id="volume-multiplier">x1.0</span>
-                                        </div>
-                                        <div class="price-item">
-                                            <span>Ek Hizmetler:</span>
-                                            <span id="extras-price">₺0</span>
-                                        </div>
-                                        <div class="price-item price-item--vat">
-                                            <span>KDV (%20):</span>
-                                            <span id="vat-price">₺156</span>
-                                        </div>
+                                <div class="floor-grid">
+                                    <div class="floor-card" data-floor="0" onclick="selectPickupFloor(this)">
+                                        <div class="floor-icon">⬇️</div>
+                                        <span>Zemin Kat</span>
+                                        <small>Ek ücret yok</small>
                                     </div>
-                                    <div class="price-total">
-                                        <span class="price-total__label">Toplam Tutar:</span>
-                                        <span class="price-total__amount" id="total-price">₺620</span>
+                                    <div class="floor-card" data-floor="1" onclick="selectPickupFloor(this)">
+                                        <div class="floor-icon">1️⃣</div>
+                                        <span>1. Kat</span>
+                                        <small>+₺25</small>
+                                    </div>
+                                    <div class="floor-card" data-floor="2" onclick="selectPickupFloor(this)">
+                                        <div class="floor-icon">2️⃣</div>
+                                        <span>2. Kat</span>
+                                        <small>+₺50</small>
+                                    </div>
+                                    <div class="floor-card" data-floor="3" onclick="selectPickupFloor(this)">
+                                        <div class="floor-icon">⬆️</div>
+                                        <span>3+ Kat</span>
+                                        <small>+₺75+</small>
                                     </div>
                                 </div>
-                                <div class="result-card__footer">
-                                    <p class="result-disclaimer">
-                                        * Bu tahmini bir fiyattır. Kesin fiyat için teklif talep edin.
-                                    </p>
-                                    <div class="result-actions">
-                                        <a href="contact.html" class="btn btn--primary">
-                                            Teklif Al
-                                        </a>
-                                        <a href="https://wa.me/905543879019?text=Merhaba%2C%20hesaplad%C4%B1%C4%9F%C4%B1m%20fiyat%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." class="btn btn--outline" target="_blank">
-                                            WhatsApp'ta Paylaş
-                                        </a>
+                            </div>
+                            <div class="floor-group">
+                                <div class="floor-header">
+                                    <div class="floor-icon">📥</div>
+                                    <label>Teslim Katı</label>
+                                </div>
+                                <div class="floor-grid">
+                                    <div class="floor-card" data-floor="0" onclick="selectDeliveryFloor(this)">
+                                        <div class="floor-icon">⬇️</div>
+                                        <span>Zemin Kat</span>
+                                        <small>Ek ücret yok</small>
+                                    </div>
+                                    <div class="floor-card" data-floor="1" onclick="selectDeliveryFloor(this)">
+                                        <div class="floor-icon">1️⃣</div>
+                                        <span>1. Kat</span>
+                                        <small>+₺25</small>
+                                    </div>
+                                    <div class="floor-card" data-floor="2" onclick="selectDeliveryFloor(this)">
+                                        <div class="floor-icon">2️⃣</div>
+                                        <span>2. Kat</span>
+                                        <small>+₺50</small>
+                                    </div>
+                                    <div class="floor-card" data-floor="3" onclick="selectDeliveryFloor(this)">
+                                        <div class="floor-icon">⬆️</div>
+                                        <span>3+ Kat</span>
+                                        <small>+₺75+</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <section class="faq-section">
-            <div class="container">
-                <div class="section__header">
-                    <h2 class="section__title">Fiyatlandırma Hakkında</h2>
-                    <p class="section__subtitle">Sıkça sorulan sorular</p>
-                </div>
-                <div class="faq-grid">
-                    <div class="faq-card">
-                        <h3 class="faq-card__title">Fiyat nasıl hesaplanır?</h3>
-                        <p class="faq-card__content">
-                            Fiyatlandırmamız taban fiyat (₺500) + mesafe ücreti (km başı ₺12) + 
-                            kat ücreti (kat başı ₺50) + hacim çarpanı + ek hizmetler şeklinde hesaplanır.
-                        </p>
+                    <!-- Adım 4: Ek Hizmetler -->
+                    <div class="step-content" id="step-4">
+                        <div class="step-header">
+                            <h2 class="step-title">Ek hizmetler</h2>
+                            <p class="step-description">İstediğiniz ek hizmetleri seçin (isteğe bağlı)</p>
+                        </div>
+                        <div class="service-grid">
+                            <div class="service-card" data-service="packing" onclick="toggleService(this)">
+                                <div class="service-header">
+                                    <div class="service-icon">📋</div>
+                                    <div class="service-price">+%15</div>
+                                </div>
+                                <h3>Paketleme Hizmeti</h3>
+                                <p>Eşyalarınızı güvenli şekilde paketliyoruz</p>
+                                <div class="service-features">
+                                    <span>• Profesyonel paketleme</span>
+                                    <span>• Kaliteli malzeme</span>
+                                </div>
+                            </div>
+                            <div class="service-card" data-service="insurance" onclick="toggleService(this)">
+                                <div class="service-header">
+                                    <div class="service-icon">🔒</div>
+                                    <div class="service-price">+%10</div>
+                                </div>
+                                <h3>Ek Sigorta</h3>
+                                <p>Eşyalarınız için kapsamlı koruma</p>
+                                <div class="service-features">
+                                    <span>• Kırılma sigortası</span>
+                                    <span>• Kayıp koruması</span>
+                                </div>
+                            </div>
+                            <div class="service-card" data-service="express" onclick="toggleService(this)">
+                                <div class="service-header">
+                                    <div class="service-icon">🚀</div>
+                                    <div class="service-price">+%20</div>
+                                </div>
+                                <h3>Hızlı Teslimat</h3>
+                                <p>Aynı gün veya 24 saat içinde teslimat</p>
+                                <div class="service-features">
+                                    <span>• Öncelikli taşıma</span>
+                                    <span>• Hızlı çözüm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skip-section">
+                            <button class="skip-btn" onclick="nextStep()">
+                                <span>Ek hizmet istemiyorum</span>
+                                <small>Sonraki adıma geç</small>
+                            </button>
+                        </div>
                     </div>
-                    <div class="faq-card">
-                        <h3 class="faq-card__title">Gizli ücret var mı?</h3>
-                        <p class="faq-card__content">
-                            Hayır, hiçbir gizli ücret yoktur. Tüm ücretler şeffaf bir şekilde 
-                            hesaplanır ve önceden bildirilir.
-                        </p>
-                    </div>
-                    <div class="faq-card">
-                        <h3 class="faq-card__title">Ödeme nasıl yapılır?</h3>
-                        <p class="faq-card__content">
-                            Nakit, kredi kartı veya banka havalesi ile ödeme yapabilirsiniz. 
-                            Tüm ödemeler için fatura düzenlenir.
-                        </p>
-                    </div>
-                    <div class="faq-card">
-                        <h3 class="faq-card__title">İndirim var mı?</h3>
-                        <p class="faq-card__content">
-                            Düzenli müşterilerimiz için özel fiyatlar ve kampanya dönemlerinde 
-                            indirimler uyguluyoruz.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section class="cta-section">
-            <div class="container">
-                <div class="cta">
-                    <h2 class="cta__title">Kesin Fiyat İçin Teklif Alın</h2>
-                    <p class="cta__description">
-                        Hesapladığınız fiyat tahminidir. Kesin fiyat ve detaylı bilgi için 
-                        bizimle iletişime geçin.
-                    </p>
-                    <div class="cta__buttons">
-                        <a href="contact.html" class="btn btn--primary btn--large">
-                            Teklif Formu Doldur
-                        </a>
-                        <a href="tel:+905543879019" class="btn btn--outline btn--large">
-                            Hemen Ara
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+                    <!-- Adım 5: Fiyat Sonucu -->
+                    <div class="step-content" id="step-5">
+                        <div class="price-result">
+                            <div class="result-header">
+                                <div class="success-icon">✅</div>
+                                <h2 class="result-title">Fiyat Hesaplandı!</h2>
+                                <p class="result-subtitle">İşte tahmini taşımacılık ücretiniz</p>
+                            </div>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer__content">
-                <div class="footer__info">
-                    <div class="footer__brand">
-                        <svg class="footer__logo" width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="40" height="40" rx="8" fill="#2c3e50"/>
-                            <path d="M12 16h16v8H12v-8zm2 2v4h12v-4H14z" fill="white"/>
-                            <path d="M20 12v4m0 8v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <span class="footer__title">EMA Lojistik</span>
+                            <div class="price-display">
+                                <div class="price-main">
+                                    <span class="price-amount" id="final-price">₺0</span>
+                                    <span class="price-label">Tahmini Toplam</span>
+                                </div>
+                                <div class="price-note">
+                                    <span>* KDV dahil fiyat</span>
+                                </div>
+                            </div>
+
+                            <div class="price-breakdown-container">
+                                <h3 class="breakdown-title">Fiyat Detayları</h3>
+                                <div class="price-details" id="price-breakdown">
+                                    <!-- Fiyat detayları buraya gelecek -->
+                                </div>
+                            </div>
+
+                            <div class="result-actions">
+                                <a href="contact.html" class="btn btn--primary btn--large">
+                                    <span>Teklif Al</span>
+                                    <small>Kesin fiyat için</small>
+                                </a>
+                                <button class="btn btn--outline btn--large" onclick="restartCalculator()">
+                                    <span>Yeniden Hesapla</span>
+                                    <small>Farklı seçenekler</small>
+                                </button>
+                                <a href="https://wa.me/905543879019" class="btn btn--success btn--large" target="_blank">
+                                    <span>💬 WhatsApp</span>
+                                    <small>Anında iletişim</small>
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <p class="footer__description">
-                        Güvenilir evden eve parça taşımacılığı hizmeti
-                    </p>
+
+
+                    <!-- Hidden elements for backward compatibility -->
+                    <select id="volume" style="display: none;">
+                        <option value="1">Parça Eşya</option>
+                        <option value="1.25">Ofis Eşyaları</option>
+                        <option value="1.5">Ev Taşıma</option>
+                    </select>
+                    <input type="hidden" id="pickup-city">
+                    <input type="hidden" id="delivery-city">
+                    <input type="hidden" id="distance">
+                    <input type="hidden" id="floor-pickup">
+                    <input type="hidden" id="floor-delivery">
+                    <input type="hidden" id="packing">
+                    <input type="hidden" id="insurance">
+                    <input type="hidden" id="express">
+                    <input type="hidden" id="heavy-furniture">
+                    <input type="hidden" id="appliances">
+                    <input type="hidden" id="fragile-items">
+                    <input type="hidden" id="piano">
+                    <input type="hidden" id="disassembly">
+                    <input type="hidden" id="office-furniture">
+                    <input type="hidden" id="electronics">
+                    <input type="hidden" id="server-equipment">
+                    <input type="hidden" id="safe">
+                    <input type="hidden" id="archive">
+                        </div>
+
+                    </div>
+                    <!-- Navigation -->
+                    <div class="step-navigation">
+                        <button class="nav-btn nav-btn--back" onclick="prevStep()" disabled>
+                            <span>← Geri</span>
+                        </button>
+                        <button class="nav-btn nav-btn--next" onclick="nextStep()" disabled>
+                            <span>Devam →</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="footer__links">
-                    <div class="footer__column">
-                        <h4 class="footer__heading">Hizmetler</h4>
-                        <ul class="footer__list">
-                            <li><a href="services.html" class="footer__link">Parça Eşya Taşıma</a></li>
-                            <li><a href="services.html" class="footer__link">Aynı Gün Teslimat</a></li>
-                            <li><a href="services.html" class="footer__link">Paketleme Hizmeti</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer__column">
-                        <h4 class="footer__heading">Bölgeler</h4>
-                        <ul class="footer__list">
-                            <li><a href="regions.html" class="footer__link">İstanbul</a></li>
-                            <li><a href="regions.html" class="footer__link">Kocaeli</a></li>
-                            <li><a href="regions.html" class="footer__link">Tekirdağ</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer__column">
-                        <h4 class="footer__heading">Şirket</h4>
-                        <ul class="footer__list">
-                            <li><a href="about.html" class="footer__link">Hakkımızda</a></li>
-                            <li><a href="contact.html" class="footer__link">İletişim</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="footer__contact">
-                    <div class="footer__item">
-                        <strong>Telefon:</strong>
-                        <a href="tel:+905543879019">+90 554 387 90 19</a>
-                    </div>
-                    <div class="footer__item">
-                        <strong>Çalışma Saatleri:</strong>
-                        <span>08:00 - 22:00 (7 gün)</span>
-                    </div>
-                </div>
-            </div>
-            <div class="footer__bottom">
-                <p>&copy; <span id="current-year">2024</span> EMA Lojistik. Tüm hakları saklıdır.</p>
             </div>
         </div>
-    </footer>
+    </main>
 </body>
 </html>

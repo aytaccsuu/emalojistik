@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA Lojistik – Evden Eve Parça Taşımacılığı | İstanbul, Kocaeli, Tekirdağ</title>
+    <meta name="description" content="EMA Lojistik ile İstanbul, Kocaeli ve Tekirdağ'da şeffaf fiyat politikasıyla evden eve parça taşımacılığı. WhatsApp'tan yazın, hızlı dönüş alın.">
+    <meta name="keywords" content="evden eve parÃ§a taÅŸÄ±macÄ±lÄ±ÄŸÄ±, parÃ§a eÅŸya taÅŸÄ±ma, gÃ¼nlÃ¼k iÅŸler, Ä°stanbul, Kocaeli, TekirdaÄŸ, nakliye">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="EMA Lojistik - Evden Eve Parça Taşımacılığı">
+    <meta property="og:description" content="Güvenilir evden eve parça taşımacılığı. İstanbul, Kocaeli ve Tekirdağ'da aynı gün teslimat.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.emalojistik.com">
+    <meta property="og:image" content="https://www.emalojistik.com/assets/Logo.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EMA Lojistik - Evden Eve Parça Taşımacılığı">
+    <meta name="twitter:description" content="Güvenilir evden eve parça taşımacılığı. İstanbul, Kocaeli ve Tekirdağ'da aynı gün teslimat.">
+    <meta name="twitter:image" content="https://www.emalojistik.com/assets/Logo.png">
+    
+    <link rel="canonical" href="https://www.emalojistik.com">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MovingCompany",
+        "name": "EMA Lojistik",
+        "url": "https://www.emalojistik.com",
+        "image": "https://www.emalojistik.com/assets/Logo.png",
+        "telephone": "+905543879019",
+        "areaServed": ["Ä°stanbul", "Kocaeli", "TekirdaÄŸ"],
+        "openingHours": "Mo-Su 08:00-22:00",
+        "description": "GÃ¼venilir evden eve parÃ§a taÅŸÄ±macÄ±lÄ±ÄŸÄ± hizmeti",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "MerdivenkÃ¶y Mah. YumurtacÄ± Abdibey Cd. No:10 B-Blok Kat:14 D:138",
+            "addressLocality": "KadÄ±kÃ¶y",
+            "addressRegion": "Ä°stanbul",
+            "addressCountry": "TR"
+        },
+        "serviceType": "Evden Eve ParÃ§a TaÅŸÄ±macÄ±lÄ±ÄŸÄ±"
+    }
+    </script>
+    <style>
+      :root { --bg:#F2F7F3; --surface:#FFFFFF; --text:#0F1E14; --brand:#2E7D4A; --brand-600:#256c3f; --muted:#5E6B60; --border:#E6EEE8; --radius:16px; --gutter:24px; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text);} 
+      .chip-row { display:grid; grid-auto-flow:column; grid-auto-columns:max-content; gap:12px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:6px; }
+      .chip { border:1px solid var(--border); border-radius:999px; padding:6px 12px; white-space:nowrap; color:var(--muted); background:var(--surface);} 
+      .price-box { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:0 2px 10px rgba(15,30,20,.06);} 
+      .form-grid { display:grid; gap:12px; } .form-row { display:grid; gap:12px; grid-template-columns:1fr; }
+      .field { display:grid; gap:6px; } .label { font-size:14px; color:var(--muted);} .input,.select{ height:44px; border-radius:10px; border:1px solid var(--border); padding:0 12px; background:var(--surface);} 
+      .price-actions{ display:grid; gap:12px; grid-template-columns:1fr;} .result-card{ display:none; padding:16px; border-radius:12px; background:#F0F5F1; border:1px solid var(--border);} 
+      @media (min-width:1025px){ .form-row.line1{grid-template-columns:repeat(4,1fr);} .form-row.line2{grid-template-columns:1fr auto; align-items:end;} .price-actions{grid-template-columns:auto 1fr; align-items:center;} }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav__brand">
+                <img src="assets/Logo.png" alt="EMA Lojistik Logo" class="nav__logo" width="160" height="48" style="object-fit: contain;">
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="#hizmetler" class="nav__link">Hizmetler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#bolgeler" class="nav__link">BÃ¶lgeler</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#fiyat" class="nav__link">Fiyat Hesapla</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#hakkimizda" class="nav__link">HakkÄ±mÄ±zda</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#iletisim" class="nav__link">Ä°letiÅŸim</a>
+                </li>
+            </ul>
+            <div class="nav__buttons">
+                <a href="#iletisim" class="btn btn--outline">Teklif Al</a>
+                <a href="https://wa.me/905543879019?text=Merhaba%2C%20par%C3%A7a%20ta%C5%9F%C4%B1mac%C4%B1l%C4%B1k%20i%C3%A7in%20h%C4%B1zl%C4%B1%20fiyat%20istiyorum." class="btn btn--primary" target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Menüyü aç/kapat">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Yeni Split Hero: Ã¶rnek tasarÄ±mla uyumlu -->
+        <section class="hero hero--split">
+            <div class="container">
+                <div class="hero__inner">
+                    <div class="hero__left">
+                        <div class="hero__badges">
+                            <span class="badge">EMA Lojistik</span>
+                            <span class="badge">Profesyonel Ekip</span>
+                        </div>
+                        <h1 class="hero-heading">Evden Eve <span class="text-accent">ParÃ§a TaÅŸÄ±macÄ±lÄ±ÄŸÄ±</span></h1>
+                        <ul class="hero-bullets">
+                            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Ä°stanbul ve Ã‡evresi</li>
+                            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> AynÄ± GÃ¼n Teslim</li>
+                            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Åeffaf Fiyat PolitikasÄ±</li>
+                        </ul>
+                        <div class="hero__buttons">
+                            <a href="#fiyat" class="btn btn--primary btn--large">Fiyat Hesapla</a>
+                            <a href="https://wa.me/905543879019?text=Merhaba%2C%20par%C3%A7a%20ta%C5%9F%C4%B1mac%C4%B1l%C4%B1k%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn--outline btn--large" target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
+                        </div>
+                        <div class="chip-row">
+                            <span class="chip">ParÃ§a EÅŸya</span>
+                            <span class="chip">AynÄ± GÃ¼n Teslim</span>
+                            <span class="chip">Kat & AsansÃ¶r</span>
+                            <span class="chip">Paketleme</span>
+                        </div>
+                        <div class="process-inline">
+                            <img src="assets/alÄ±m teslim.png" alt="AlÄ±m Nakliye Teslim SÃ¼reci" class="process-image"/>
+                        </div>
+                    </div>
+                    <div class="hero__right">
+                        <div class="van-card">
+                            <div class="van-glow"></div>
+                            <img class="van-illustration" src="assets/ema lojistik taÅŸÄ±ma aracÄ±.png" alt="EMA Lojistik taÅŸÄ±ma aracÄ±"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="fiyat" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Fiyat Hesapla</h2>
+                    <p class="section__subtitle">1 dakikada fiyat hesapla. Bu tutar örnektir; WhatsApp’tan net teklif alın.</p>
+                </div>
+                <div class="price-box" role="form" aria-labelledby="fiyat-baslik">
+                    <div class="form-grid">
+                        <div class="form-row line1">
+                            <div class="field">
+                                <label class="label" for="cikis">Çıkış ilçe</label>
+                                <select id="cikis" class="select" aria-label="Çıkış ilçe">
+                                    <option>Bakırköy</option><option>Beşiktaş</option><option>Kadıköy</option><option>Kartal</option><option>Üsküdar</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label class="label" for="varis">Varış ilçe</label>
+                                <select id="varis" class="select" aria-label="Varış ilçe">
+                                    <option>Bakırköy</option><option>Beşiktaş</option><option>Kadıköy</option><option>Kartal</option><option>Üsküdar</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label class="label" for="kat">Kat</label>
+                                <select id="kat" class="select" aria-label="Kat sayısı">
+                                    <option value="0">Zemin</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label class="label" for="asansor">Asansör</label>
+                                <select id="asansor" class="select" aria-label="Asansör durumu">
+                                    <option>Var</option><option>Yok</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row line2">
+                            <div class="field">
+                                <label class="label" for="tarih">Tarih</label>
+                                <input id="tarih" class="input" type="date" aria-label="Tarih" />
+                            </div>
+                            <div class="price-actions">
+                                <button id="hesapla" class="btn btn--primary" type="button" aria-label="Tahmini Fiyatı Gör">Tahmini Fiyatı Gör</button>
+                                <a class="btn btn--outline" href="https://wa.me/905543879019" target="_blank" rel="noopener" aria-label="WhatsApp’tan net teklif al">WhatsApp’tan net teklif al</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="sonuc" class="result-card" role="status" aria-live="polite">
+                        <p><strong>Tahmini Fiyat Aralığı:</strong> <span id="aralik"></span></p>
+                        <p class="text-muted">Bu tutar örnektir; WhatsApp’tan net teklif alın.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="iletisim">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__info">
+                    <div class="footer__brand">
+                        <img src="assets/Logo.png" alt="EMA Lojistik Logo" class="footer__logo" width="140" height="42" style="object-fit: contain;">
+                    </div>
+                    <p class="footer__description">
+                        Åeffaf fiyat, sigorta kapsamÄ± ve eÄŸitimli ekiple gÃ¼venilir taÅŸÄ±macÄ±lÄ±k hizmeti
+                    </p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Hizmetler</h4>
+                        <ul class="footer__list">
+                            <li><a href="#hizmetler" class="footer__link">ParÃ§a EÅŸya TaÅŸÄ±ma</a></li>
+                            <li><a href="#hizmetler" class="footer__link">AynÄ± GÃ¼n Teslimat</a></li>
+                            <li><a href="#hizmetler" class="footer__link">Paketleme Hizmeti</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">BÃ¶lgeler</h4>
+                        <ul class="footer__list">
+                            <li><a href="#bolgeler" class="footer__link">Ä°stanbul</a></li>
+                            <li><a href="#bolgeler" class="footer__link">Kocaeli</a></li>
+                            <li><a href="#bolgeler" class="footer__link">TekirdaÄŸ</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4 class="footer__heading">Åirket</h4>
+                        <ul class="footer__list">
+                            <li><a href="#hakkimizda" class="footer__link">HakkÄ±mÄ±zda</a></li>
+                            <li><a href="#iletisim" class="footer__link">Ä°letiÅŸim</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__contact">
+                    <div class="footer__item">
+                        <strong>Telefon:</strong>
+                        <a href="tel:+905543879019">+90 554 387 90 19</a>
+                    </div>
+                    <div class="footer__item">
+                        <strong>Ã‡alÄ±ÅŸma Saatleri:</strong>
+                        <span>08:00 - 22:00 (7 gÃ¼n)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; <span id="current-year">2024</span> EMA Lojistik. TÃ¼m haklarÄ± saklÄ±dÄ±r.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+      (function(){
+        function distanceFactor(a,b){var list=["Bakırköy","Beşiktaş","Kadıköy","Kartal","Üsküdar"];var ia=list.indexOf(a), ib=list.indexOf(b); return Math.abs(ia-ib)+1;}
+        var cikis=document.getElementById("cikis"), varis=document.getElementById("varis"), kat=document.getElementById("kat"), asansor=document.getElementById("asansor"), tarih=document.getElementById("tarih"), hesapla=document.getElementById("hesapla"), sonuc=document.getElementById("sonuc"), aralik=document.getElementById("aralik");
+        if(hesapla){ hesapla.addEventListener("click", function(){
+          var base=450; var dist=distanceFactor(cikis.value,varis.value); var floor=parseInt(kat.value||"0",10); var elev=(asansor.value||"")==="Var"; var price= base + dist*80 + floor*(elev?20:45);
+          try{ if(tarih.value){ var sel=new Date(tarih.value), today=new Date(); var diff=Math.ceil((sel-today)/86400000); if(diff<=1) price+=75; } }catch(e){}
+          var min=Math.round(price*0.9), max=Math.round(price*1.2); var fmt=new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:0});
+          aralik.textContent = fmt.format(min)+" – "+fmt.format(max); sonuc.style.display="block";
+        }); }
+      })();
+    </script>
+</body>
+</html>
+
